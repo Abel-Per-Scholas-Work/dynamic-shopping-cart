@@ -90,6 +90,10 @@ addProductButton.addEventListener("click", function () {
 	});
 	//Calculate the total price
 	preTotalPrice();
+
+	//clear input
+	productNameInput.value = "";
+	productPriceInput.value = "";
 });
 
 cart.addEventListener("click", (event) => {
