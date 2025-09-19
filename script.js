@@ -27,12 +27,14 @@ function preTotalPrice() {
 	totalPrice = 0;
 	//get the prices
 	const listPriceTags = document.getElementsByClassName("cart-item");
+	console.log(listPriceTags, listPriceTags[0].children);
 	//convert HTMLCollection to arrays
 	const listPriceArray = Array.from(listPriceTags);
+	console.log(listPriceArray, "this is not", listPriceArray[0].children[2]);
 	//update the price
 	listPriceArray.forEach((price) => {
 		//get and convert the price to number
-		const getPrice = parseFloat(price.dataset.price);
+		const getPrice = parseFloat(price.dataset.price) * price.children[2].value;
 		updateTotalPrice(getPrice);
 	});
 }
@@ -82,20 +84,11 @@ addProductButton.addEventListener("click", function () {
 	li.appendChild(removeButton);
 	cart.appendChild(li);
 
-	// //calculate the total
-	// //reset the total price
-	// totalPrice = 0;
-	// //get the prices
-	// const listPriceTags = document.getElementsByClassName("cart-item");
-	// //convert HTMLCollection to arrays
-	// const listPriceArray = Array.from(listPriceTags);
-	// //update the price
-	// listPriceArray.forEach((price) => {
-	// 	//get and convert the price to number
-	// 	const getPrice = parseFloat(price.dataset.price);
-	// 	updateTotalPrice(getPrice);
-	// });
-
+	// Update total price on quantity change
+	spanQuantity.addEventListener("change", () => {
+		preTotalPrice();
+	});
+	//Calculate the total price
 	preTotalPrice();
 });
 
@@ -104,6 +97,4 @@ cart.addEventListener("click", (event) => {
 	if (event.target.classList.contains("trash")) {
 		removeItem(event);
 	}
-
-	edit;
 });
