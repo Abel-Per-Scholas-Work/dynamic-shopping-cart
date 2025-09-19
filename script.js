@@ -20,11 +20,34 @@ function removeItem(event) {
 	item.remove();
 }
 
+//Pre Total Price
+function preTotalPrice() {
+	//calculate the total
+	//reset the total price
+	totalPrice = 0;
+	//get the prices
+	const listPriceTags = document.getElementsByClassName("cart-item");
+	//convert HTMLCollection to arrays
+	const listPriceArray = Array.from(listPriceTags);
+	//update the price
+	listPriceArray.forEach((price) => {
+		//get and convert the price to number
+		const getPrice = parseFloat(price.dataset.price);
+		updateTotalPrice(getPrice);
+	});
+}
+
 //add item to the list
-addProductButton.addEventListener("click", function (event) {
+addProductButton.addEventListener("click", function () {
 	//check empty inputs
-	if (!productNameInput || !productPriceInput) {
-		alert("Product or Price is empty!");
+	//edge case
+	if (
+		!productNameInput.value ||
+		!productPriceInput.value ||
+		isNaN(productPriceInput.value)
+	) {
+		alert("Product or Price is empty/invalid");
+		return;
 	}
 
 	//create element
@@ -32,12 +55,19 @@ addProductButton.addEventListener("click", function (event) {
 	const spanProduct = document.createElement("span");
 	const spanPrice = document.createElement("span");
 	const removeButton = document.createElement("button");
+	const spanQuantity = document.createElement("input");
+
+	//attributes
+	spanQuantity.setAttribute("type", "number");
+	spanQuantity.setAttribute("min", "1");
+	spanQuantity.setAttribute("value", "1");
 
 	//add classes
 	spanPrice.classList.add("price");
 	spanProduct.classList.add("product");
 	li.classList.add("cart-item");
-	removeButton.classList.add("button");
+	removeButton.classList.add("trash");
+	spanQuantity.classList.add("quantity");
 
 	//set values
 	spanPrice.textContent = productPriceInput.value;
@@ -48,18 +78,32 @@ addProductButton.addEventListener("click", function (event) {
 	//append li
 	li.appendChild(spanProduct);
 	li.appendChild(spanPrice);
+	li.appendChild(spanQuantity);
 	li.appendChild(removeButton);
 	cart.appendChild(li);
 
-	//calculate the total
-	//get the prices
-	const listPriceTags = document.getElementsByClassName("cart-item");
-	//convert HTMLCOllection to arrays
-	const listPriceArray = Array.from(listPriceTags);
-	//update the price
-	listPriceArray.forEach((price) => {
-		//get and convert the price to number
-		const getPrice = parseFloat(price.dataset.price);
-		updateTotalPrice(getPrice);
-	});
+	// //calculate the total
+	// //reset the total price
+	// totalPrice = 0;
+	// //get the prices
+	// const listPriceTags = document.getElementsByClassName("cart-item");
+	// //convert HTMLCollection to arrays
+	// const listPriceArray = Array.from(listPriceTags);
+	// //update the price
+	// listPriceArray.forEach((price) => {
+	// 	//get and convert the price to number
+	// 	const getPrice = parseFloat(price.dataset.price);
+	// 	updateTotalPrice(getPrice);
+	// });
+
+	preTotalPrice();
+});
+
+cart.addEventListener("click", (event) => {
+	//remove items
+	if (event.target.classList.contains("trash")) {
+		removeItem(event);
+	}
+
+	edit;
 });
